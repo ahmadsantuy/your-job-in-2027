@@ -42,7 +42,8 @@ def main() -> int:
         f.write(line + "\n")
     # Smoke check: the file we just wrote must read back exactly.
     with open(path, "r", encoding="utf-8") as f:
-        assert f.read() == line + "\n", "entry.txt did not read back as written"
+        if f.read() != line + "\n":
+            raise ValueError("entry.txt did not read back as written")
     # Grader reads /output as another user: make the file world-readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     print(line)
